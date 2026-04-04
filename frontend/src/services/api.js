@@ -1,7 +1,11 @@
 import axios from "axios";
 
+// Production me Vercel env use hoga, local dev me localhost fallback
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: API_BASE_URL,
   timeout: 15000,
   headers: {
     "Content-Type": "application/json",
@@ -23,10 +27,7 @@ api.interceptors.request.use(
 // Optional: central response/error handling
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    // keep original backend error for UI to handle
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // Admin APIs
